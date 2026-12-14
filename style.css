@@ -1,0 +1,187 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: #f4f5f7;
+  color: #1c1e21;
+}
+
+/* 로그인 */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 360px;
+}
+.login-card h1 { margin: 0 0 8px; font-size: 24px; }
+.login-card p { margin: 0 0 20px; color: #65676b; }
+#google-signin-button { display: flex; justify-content: center; }
+.error { color: #d93025; margin-top: 16px !important; }
+
+/* 앱 공통 */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e4e6eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-header h1 { font-size: 18px; margin: 0; }
+#logout-button {
+  border: 1px solid #ccd0d5;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid #e4e6eb;
+}
+.tab {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #65676b;
+}
+.tab.active {
+  color: #1c1e21;
+  font-weight: 700;
+  border-bottom: 3px solid #1877f2;
+}
+
+.panel { padding: 16px; max-width: 720px; margin: 0 auto; }
+
+/* 대상 선택 / 입력 */
+.target-picker, .mode-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+.target-btn, .mode-btn, .pill {
+  border: 1px solid #ccd0d5;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.target-btn.active, .mode-btn.active, .pill.active {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+  font-weight: 700;
+}
+.turn-pills { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.ask-row { display: flex; gap: 8px; }
+.ask-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccd0d5;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.ask-row button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #1877f2;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.status { color: #65676b; font-size: 13px; min-height: 18px; }
+
+/* 비서실 답변 */
+.replies { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.reply-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.reply-card .question { color: #65676b; font-size: 13px; margin-bottom: 6px; }
+.reply-card .answer { white-space: pre-wrap; word-break: break-word; }
+
+/* 채팅방 */
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0 16px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.bubble-row { display: flex; flex-direction: column; max-width: 85%; }
+.bubble-row.user { align-self: flex-end; align-items: flex-end; }
+.bubble-row.agent { align-self: flex-start; align-items: flex-start; }
+.bubble-meta { font-size: 12px; color: #65676b; margin: 0 4px 3px; display: flex; gap: 6px; align-items: center; }
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #e4e6eb;
+  font-size: 12px;
+}
+.bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bubble.user { background: #FEE500; border-bottom-right-radius: 4px; }
+.bubble.pickle { background: #d3f8e3; border-bottom-left-radius: 4px; }
+.bubble.muse { background: #e9e4ff; border-bottom-left-radius: 4px; }
+.bubble .reply-text { margin-top: 6px; }
+.turn-badge {
+  font-size: 11px;
+  background: #e4e6eb;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.pending-note { font-size: 12px; color: #65676b; margin-top: 4px; }
+
+/* 회의 전달 배지 (가운데 정렬) */
+.relay-badge {
+  align-self: center;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #ccd0d5;
+  color: #65676b;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  max-width: 95%;
+}
+
+.meeting-controls { margin-top: 8px; }
+
+@media (max-width: 480px) {
+  .panel { padding: 12px; }
+  .bubble-row { max-width: 92%; }
+  .ask-row button { padding: 12px 14px; }
+  .target-btn, .mode-btn, .pill { padding: 8px 12px; font-size: 13px; }
+}

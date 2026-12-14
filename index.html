@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- 로그인 화면 -->
+<section id="login-screen" class="login-screen">
+  <div class="login-card">
+    <h1>🏢 AI 비서실</h1>
+    <p>피클 × 뮤즈 자동 회의 대시보드</p>
+    <div id="google-signin-button"></div>
+    <p id="login-error" class="error" hidden></p>
+  </div>
+</section>
+
+<!-- 메인 화면 -->
+<main id="app-screen" hidden>
+  <header class="app-header">
+    <h1>🏢 AI 비서실</h1>
+    <button id="logout-button" type="button">로그아웃</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-office" class="tab active" type="button" role="tab">비서실 지시</button>
+    <button id="tab-room" class="tab" type="button" role="tab">에이전트 채팅방</button>
+  </nav>
+
+  <!-- 탭 1: 비서실 지시 -->
+  <section id="panel-office" class="panel">
+    <div class="target-picker" role="radiogroup" aria-label="대상 선택">
+      <button type="button" class="target-btn active" data-target="muse">뮤즈에게</button>
+      <button type="button" class="target-btn" data-target="pickle">피클에게</button>
+    </div>
+    <div class="ask-row">
+      <input id="office-input" type="text" placeholder="질문을 입력하세요" autocomplete="off">
+      <button id="office-send" type="button">보내기</button>
+    </div>
+    <p id="office-status" class="status"></p>
+    <div id="office-replies" class="replies"></div>
+  </section>
+
+  <!-- 탭 2: 에이전트 채팅방 -->
+  <section id="panel-room" class="panel" hidden>
+    <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+    <div class="meeting-controls">
+      <div class="mode-toggle" role="radiogroup" aria-label="모드 선택">
+        <button type="button" class="mode-btn active" data-mode="single">○ 1회 질문</button>
+        <button type="button" class="mode-btn" data-mode="meeting">🤝 자동 회의</button>
+      </div>
+      <div id="turn-pills" class="turn-pills" hidden>
+        <button type="button" class="pill" data-turns="4">4턴</button>
+        <button type="button" class="pill" data-turns="6">6턴</button>
+        <button type="button" class="pill" data-turns="8">8턴</button>
+      </div>
+    </div>
+
+    <div class="ask-row">
+      <input id="room-input" type="text" placeholder="메시지를 입력하세요" autocomplete="off">
+      <button id="room-send" type="button">보내기</button>
+    </div>
+    <p id="room-status" class="status"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
